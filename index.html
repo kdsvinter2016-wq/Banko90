@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c35">
+  <title>Banko 90</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">90</div>
+    <div>
+      <p class="eyebrow">Bankostyring</p>
+      <h1>Banko 90</h1>
+    </div>
+    <div class="round-count"><span id="draw-count">0</span><small>af 90 trukket</small></div>
+  </header>
+
+  <main class="layout">
+    <section class="panel draw-panel" aria-labelledby="draw-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Spillets tal</p>
+          <h2 id="draw-title">Taltr�kning</h2>
+        </div>
+        <span class="live-indicator"><span></span> Klar</span>
+      </div>
+
+      <div class="current-number" aria-live="polite" aria-atomic="true">
+        <span class="current-label">Seneste tal</span>
+        <strong id="current-number">-</strong>
+        <span id="draw-message">Tryk for at tr�kke f�rste tal</span>
+      </div>
+
+      <div class="draw-actions">
+        <button class="button button-primary" id="draw-button" type="button">Tr�k n�ste tal</button>
+        <button class="button button-secondary" id="undo-button" type="button" disabled>Fortryd seneste</button>
+        <button class="button button-quiet" id="reset-button" type="button" disabled>Nyt spil</button>
+      </div>
+
+      <div class="manual-draw">
+        <label for="manual-number">Registr�r et tal, der allerede er trukket</label>
+        <div class="inline-form">
+          <input id="manual-number" type="number" min="1" max="90" inputmode="numeric" placeholder="1-90">
+          <button class="button button-secondary" id="manual-button" type="button">Registr�r</button>
+        </div>
+        <p id="manual-error" class="form-message" role="status"></p>
+      </div>
+
+      <div class="number-board-wrap">
+        <div class="section-heading compact-heading">
+          <div><h3>Taloversigt</h3><p>Trukne tal er markeret med gr�n farve.</p></div>
+        </div>
+        <div class="number-board" id="number-board" aria-label="Oversigt over tallene fra 1 til 90"></div>
+      </div>
+    </section>
+
+    <aside class="panel check-panel" aria-labelledby="check-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Kontroll�r en gevinst</p>
+          <h2 id="check-title">Tjek plade-ID</h2>
+        </div>
+        <div class="card-icon" aria-hidden="true">V</div>
+      </div>
+      <p class="intro">Indtast ID'et, der st�r trykt p� pladen. Appen sammenholder pladens r�kker med de trukne tal.</p>
+
+      <form id="check-form" class="check-form">
+        <label for="card-id">Plade-ID <span>(1-24)</span></label>
+        <div class="inline-form">
+          <input id="card-id" name="card-id" type="number" min="1" max="24" inputmode="numeric" placeholder="Fx 12" required>
+          <button class="button button-primary" type="submit">Kontroll�r</button>
+        </div>
+      </form>
+
+      <div id="check-result" class="check-result empty-state" aria-live="polite">
+        <div class="empty-icon" aria-hidden="true">?</div>
+        <p>Indtast et plade-ID for at kontrollere pladen.</p>
+      </div>
+
+      <div class="rules-note">
+        <strong>S�dan l�ses kontrollen</strong>
+        <p>En r�kke t�ller som fuld, n�r alle fem tal i r�kken er trukket. Tre fulde r�kker giver fuld plade.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>Banko 90 <span></span> Pladedata gemmes lokalt i appen</footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
+
