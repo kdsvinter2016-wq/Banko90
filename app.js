@@ -38,12 +38,12 @@ function loadGame() {
 
 function renderDrawState() {
   elements.count.textContent = called.length;
-  elements.current.textContent = called.length ? called[called.length - 1] : '-';
-  elements.drawMessage.textContent = called.length ? `Tr�k ${called.length} af 90` : 'Tryk for at tr�kke f�rste tal';
+  elements.current.textContent = called.length ? called[called.length - 1] : '—';
+  elements.drawMessage.textContent = called.length ? `Træk ${called.length} af 90` : 'Tryk for at trække første tal';
   elements.undoButton.disabled = called.length === 0;
   elements.resetButton.disabled = called.length === 0;
   elements.drawButton.disabled = called.length === 90;
-  elements.drawButton.textContent = called.length === 90 ? 'Alle tal er trukket' : 'Tr�k n�ste tal';
+  elements.drawButton.textContent = called.length === 90 ? 'Alle tal er trukket' : 'Træk næste tal';
 
   const calledSet = new Set(called);
   elements.numberBoard.replaceChildren();
@@ -57,7 +57,7 @@ function renderDrawState() {
 }
 
 function addNumber(number) {
-  if (!Number.isInteger(number) || number < 1 || number > 90) return 'Tallet skal v�re mellem 1 og 90.';
+  if (!Number.isInteger(number) || number < 1 || number > 90) return 'Tallet skal være mellem 1 og 90.';
   if (called.includes(number)) return `Tallet ${number} er allerede trukket.`;
   called.push(number);
   saveGame();
@@ -70,17 +70,17 @@ function checkCard(id) {
   const board = boards.find((item) => item.id === id);
   if (!board) {
     elements.result.className = 'check-result empty-state';
-    elements.result.innerHTML = '<div class="empty-icon" aria-hidden="true">?</div><p>Jeg kan ikke finde det ID. V�lg et tal fra 1 til 24.</p>';
+    elements.result.innerHTML = '<div class="empty-icon" aria-hidden="true">?</div><p>Jeg kan ikke finde det ID. Vælg et tal fra 1 til 24.</p>';
     return;
   }
 
   const calledSet = new Set(called);
   const completeRows = board.rows.filter((row) => row.every((number) => calledSet.has(number))).length;
   const statusClass = completeRows === 3 ? 'win' : completeRows > 0 ? 'success' : '';
-  const statusText = completeRows === 3 ? 'Fuld plade - alle tre r�kker er komplette.'
-    : completeRows === 2 ? 'To r�kker er komplette.'
-      : completeRows === 1 ? '�n r�kke er komplet.'
-        : 'Ingen komplette r�kker endnu.';
+  const statusText = completeRows === 3 ? 'Fuld plade — alle tre rækker er komplette.'
+    : completeRows === 2 ? 'To rækker er komplette.'
+      : completeRows === 1 ? 'Én række er komplet.'
+        : 'Ingen komplette rækker endnu.';
 
   elements.result.className = 'check-result';
   elements.result.replaceChildren();
@@ -105,7 +105,7 @@ function checkCard(id) {
     const rowTop = document.createElement('div');
     rowTop.className = 'row-top';
     const rowLabel = document.createElement('span');
-    rowLabel.textContent = `R�kke ${index + 1}`;
+    rowLabel.textContent = `Række ${index + 1}`;
     const rowState = document.createElement('span');
     rowState.className = 'row-state';
     rowState.textContent = complete ? 'Fuld' : `${row.filter((number) => calledSet.has(number)).length}/5 trukket`;
@@ -130,7 +130,7 @@ async function start() {
     boards = await response.json();
   } catch (error) {
     elements.result.className = 'check-result empty-state';
-    elements.result.innerHTML = '<div class="empty-icon" aria-hidden="true">!</div><p>Pladedata kunne ikke indl�ses. �bn appen via Start-Banko90.ps1.</p>';
+    elements.result.innerHTML = '<div class="empty-icon" aria-hidden="true">!</div><p>Pladedata kunne ikke indlæses. Åbn appen via Start-Banko90.ps1.</p>';
     elements.drawButton.disabled = true;
     return;
   }
@@ -174,4 +174,3 @@ async function start() {
 }
 
 start();
-
