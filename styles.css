@@ -97,7 +97,6 @@ footer span { padding: 0 5px; color: #c3a251; }
 
 @media (max-width: 850px) {
   .layout { grid-template-columns: 1fr; max-width: 700px; margin-top: 20px; }
-  .check-panel { order: -1; }
 }
 @media (max-width: 520px) {
   .topbar { min-height: 78px; padding: 14px 18px; }
@@ -120,4 +119,3 @@ footer span { padding: 0 5px; color: #c3a251; }
   .check-form .button { padding: 0 12px; }
   footer { padding: 0 15px 20px; }
 }
-
