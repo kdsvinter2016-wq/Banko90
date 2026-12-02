@@ -22,35 +22,35 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">Spillets tal</p>
-          <h2 id="draw-title">Taltr�kning</h2>
+          <h2 id="draw-title">Taltrækning</h2>
         </div>
         <span class="live-indicator"><span></span> Klar</span>
       </div>
 
       <div class="current-number" aria-live="polite" aria-atomic="true">
         <span class="current-label">Seneste tal</span>
-        <strong id="current-number">-</strong>
-        <span id="draw-message">Tryk for at tr�kke f�rste tal</span>
+        <strong id="current-number">—</strong>
+        <span id="draw-message">Tryk for at trække første tal</span>
       </div>
 
       <div class="draw-actions">
-        <button class="button button-primary" id="draw-button" type="button">Tr�k n�ste tal</button>
+        <button class="button button-primary" id="draw-button" type="button">Træk næste tal</button>
         <button class="button button-secondary" id="undo-button" type="button" disabled>Fortryd seneste</button>
         <button class="button button-quiet" id="reset-button" type="button" disabled>Nyt spil</button>
       </div>
 
       <div class="manual-draw">
-        <label for="manual-number">Registr�r et tal, der allerede er trukket</label>
+        <label for="manual-number">Registrér et tal, der allerede er trukket</label>
         <div class="inline-form">
-          <input id="manual-number" type="number" min="1" max="90" inputmode="numeric" placeholder="1-90">
-          <button class="button button-secondary" id="manual-button" type="button">Registr�r</button>
+          <input id="manual-number" type="number" min="1" max="90" inputmode="numeric" placeholder="1–90">
+          <button class="button button-secondary" id="manual-button" type="button">Registrér</button>
         </div>
         <p id="manual-error" class="form-message" role="status"></p>
       </div>
 
       <div class="number-board-wrap">
         <div class="section-heading compact-heading">
-          <div><h3>Taloversigt</h3><p>Trukne tal er markeret med gr�n farve.</p></div>
+          <div><h3>Taloversigt</h3><p>Trukne tal er markeret med grøn farve.</p></div>
         </div>
         <div class="number-board" id="number-board" aria-label="Oversigt over tallene fra 1 til 90"></div>
       </div>
@@ -59,35 +59,34 @@
     <aside class="panel check-panel" aria-labelledby="check-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Kontroll�r en gevinst</p>
+          <p class="eyebrow">Kontrollér en gevinst</p>
           <h2 id="check-title">Tjek plade-ID</h2>
         </div>
-        <div class="card-icon" aria-hidden="true">V</div>
+        <div class="card-icon" aria-hidden="true">✓</div>
       </div>
-      <p class="intro">Indtast ID'et, der st�r trykt p� pladen. Appen sammenholder pladens r�kker med de trukne tal.</p>
+      <p class="intro">Indtast ID’et, der står trykt på pladen. Appen sammenholder pladens rækker med de trukne tal.</p>
 
       <form id="check-form" class="check-form">
-        <label for="card-id">Plade-ID <span>(1-24)</span></label>
+        <label for="card-id">Plade-ID <span>(1–24)</span></label>
         <div class="inline-form">
           <input id="card-id" name="card-id" type="number" min="1" max="24" inputmode="numeric" placeholder="Fx 12" required>
-          <button class="button button-primary" type="submit">Kontroll�r</button>
+          <button class="button button-primary" type="submit">Kontrollér</button>
         </div>
       </form>
 
       <div id="check-result" class="check-result empty-state" aria-live="polite">
-        <div class="empty-icon" aria-hidden="true">?</div>
+        <div class="empty-icon" aria-hidden="true">▦</div>
         <p>Indtast et plade-ID for at kontrollere pladen.</p>
       </div>
 
       <div class="rules-note">
-        <strong>S�dan l�ses kontrollen</strong>
-        <p>En r�kke t�ller som fuld, n�r alle fem tal i r�kken er trukket. Tre fulde r�kker giver fuld plade.</p>
+        <strong>Sådan læses kontrollen</strong>
+        <p>En række tæller som fuld, når alle fem tal i rækken er trukket. Tre fulde rækker giver fuld plade.</p>
       </div>
     </aside>
   </main>
 
-  <footer>Banko 90 <span></span> Pladedata gemmes lokalt i appen</footer>
+  <footer>Banko 90 <span>•</span> Pladedata gemmes lokalt i appen</footer>
   <script src="app.js" defer></script>
 </body>
 </html>
-
