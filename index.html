@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183c35">
   <title>Banko 90</title>
-  <link rel="stylesheet" href="styles.css?v=20261202-tablet">
+  <link rel="stylesheet" href="styles.css?v=20261202-fullscreen">
 </head>
 <body>
   <header class="topbar">
@@ -37,6 +37,7 @@
         <button class="button button-primary" id="draw-button" type="button">Træk næste tal</button>
         <button class="button button-secondary" id="undo-button" type="button" disabled>Fortryd seneste</button>
         <button class="button button-quiet" id="reset-button" type="button" disabled>Nyt spil</button>
+        <button class="button button-secondary" id="fullscreen-button" type="button">Vis fuldskærm</button>
       </div>
 
       <div class="manual-draw">
@@ -86,7 +87,20 @@
     </aside>
   </main>
 
+  <section class="presentation-view" id="fullscreen-view" aria-label="Banko fuldskærmsvisning" hidden>
+    <div class="presentation-content">
+      <p class="presentation-title">Banko 90 · Seneste tal</p>
+      <strong class="presentation-number" id="fullscreen-number" aria-live="polite" aria-atomic="true">—</strong>
+      <p class="presentation-count" id="fullscreen-count">Klar til første tal</p>
+      <div class="presentation-actions">
+        <button class="button button-secondary presentation-undo" id="fullscreen-undo" type="button" disabled>Fortryd seneste</button>
+        <button class="button button-primary presentation-draw" id="fullscreen-draw" type="button">Træk første tal</button>
+      </div>
+      <button class="presentation-close" id="fullscreen-close" type="button">Afslut fuldskærm</button>
+    </div>
+  </section>
+
   <footer>Banko 90 <span>•</span> Pladedata gemmes lokalt i appen</footer>
-  <script src="app.js?v=20261202-encoding" defer></script>
+  <script src="app.js?v=20261202-fullscreen" defer></script>
 </body>
 </html>
