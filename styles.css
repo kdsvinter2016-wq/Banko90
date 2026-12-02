@@ -95,6 +95,25 @@ input::placeholder { color: #a5aea9; }
 footer { max-width: 1320px; margin: 0 auto; padding: 0 24px 25px; color: #8a948e; font-size: 11px; }
 footer span { padding: 0 5px; color: #c3a251; }
 
+body.presentation-active { overflow: hidden; }
+.presentation-view { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; color: white; background: radial-gradient(circle at 50% 35%, #24684f, #102d28 72%); }
+.presentation-view[hidden] { display: none; }
+.presentation-content { width: min(100%, 1100px); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.presentation-title { margin: 0; color: #c1ddce; font-size: clamp(14px, 2vw, 22px); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.presentation-number { display: block; margin: 1vh 0; font: 800 min(44vw, 54vh, 430px)/1 Manrope, 'Segoe UI', sans-serif; letter-spacing: -.08em; }
+.presentation-count { margin: 0 0 28px; color: #d3e6dc; font-size: clamp(16px, 2.5vw, 24px); }
+.presentation-actions { width: min(100%, 680px); display: flex; justify-content: center; gap: 14px; }
+.presentation-actions .button { min-height: 64px; padding: 0 28px; font-size: clamp(16px, 2.5vw, 22px); }
+.presentation-draw { min-width: min(100%, 300px); }
+.presentation-close { min-height: 48px; margin-top: 20px; padding: 0 20px; color: #d3e6dc; border: 0; border-radius: 9px; background: transparent; font: 600 15px 'DM Sans', 'Segoe UI', sans-serif; }
+.presentation-close:hover { background: #ffffff18; }
+@media (max-width: 520px) {
+  .presentation-view { padding: 18px; }
+  .presentation-number { font-size: min(58vw, 42vh, 300px); }
+  .presentation-actions { flex-direction: column-reverse; }
+  .presentation-actions .button { width: 100%; }
+}
+
 @media (max-width: 850px) {
   .layout { grid-template-columns: 1fr; max-width: 700px; margin-top: 20px; }
 }
