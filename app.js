@@ -10,6 +10,13 @@ const elements = {
   drawButton: $('draw-button'),
   undoButton: $('undo-button'),
   resetButton: $('reset-button'),
+  fullscreenButton: $('fullscreen-button'),
+  fullscreenView: $('fullscreen-view'),
+  fullscreenNumber: $('fullscreen-number'),
+  fullscreenCount: $('fullscreen-count'),
+  fullscreenDrawButton: $('fullscreen-draw'),
+  fullscreenUndoButton: $('fullscreen-undo'),
+  fullscreenCloseButton: $('fullscreen-close'),
   numberBoard: $('number-board'),
   manualInput: $('manual-number'),
   manualButton: $('manual-button'),
@@ -44,6 +51,11 @@ function renderDrawState() {
   elements.resetButton.disabled = called.length === 0;
   elements.drawButton.disabled = called.length === 90;
   elements.drawButton.textContent = called.length === 90 ? 'Alle tal er trukket' : 'Træk næste tal';
+  elements.fullscreenNumber.textContent = called.length ? called[called.length - 1] : '—';
+  elements.fullscreenCount.textContent = called.length ? `${called.length} af 90 trukket` : 'Klar til første tal';
+  elements.fullscreenDrawButton.disabled = called.length === 90;
+  elements.fullscreenDrawButton.textContent = called.length === 90 ? 'Alle tal er trukket' : called.length ? 'Træk næste tal' : 'Træk første tal';
+  elements.fullscreenUndoButton.disabled = called.length === 0;
 
   const calledSet = new Set(called);
   elements.numberBoard.replaceChildren();
@@ -64,6 +76,40 @@ function addNumber(number) {
   renderDrawState();
   if (elements.cardInput.value) checkCard(Number(elements.cardInput.value));
   return '';
+}
+
+function drawNextNumber() {
+  const remaining = Array.from({ length: 90 }, (_, index) => index + 1).filter((number) => !called.includes(number));
+  if (!remaining.length) return;
+  addNumber(remaining[Math.floor(Math.random() * remaining.length)]);
+}
+
+function undoLastNumber() {
+  if (!called.length) return;
+  called.pop();
+  saveGame();
+  renderDrawState();
+  if (elements.cardInput.value) checkCard(Number(elements.cardInput.value));
+}
+
+async function openPresentation() {
+  elements.fullscreenView.hidden = false;
+  document.body.classList.add('presentation-active');
+  try {
+    if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+  } catch {
+    // The full-window presentation view remains available if browser fullscreen is unavailable.
+  }
+}
+
+async function closePresentation() {
+  elements.fullscreenView.hidden = true;
+  document.body.classList.remove('presentation-active');
+  try {
+    if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
+  } catch {
+    // Ignore browser restrictions when leaving fullscreen; the presentation view is already closed.
+  }
 }
 
 function checkCard(id) {
@@ -137,16 +183,17 @@ async function start() {
 
   loadGame();
   renderDrawState();
-  elements.drawButton.addEventListener('click', () => {
-    const remaining = Array.from({ length: 90 }, (_, index) => index + 1).filter((number) => !called.includes(number));
-    if (!remaining.length) return;
-    addNumber(remaining[Math.floor(Math.random() * remaining.length)]);
-  });
-  elements.undoButton.addEventListener('click', () => {
-    called.pop();
-    saveGame();
-    renderDrawState();
-    if (elements.cardInput.value) checkCard(Number(elements.cardInput.value));
+  elements.drawButton.addEventListener('click', drawNextNumber);
+  elements.fullscreenDrawButton.addEventListener('click', drawNextNumber);
+  elements.undoButton.addEventListener('click', undoLastNumber);
+  elements.fullscreenUndoButton.addEventListener('click', undoLastNumber);
+  elements.fullscreenButton.addEventListener('click', openPresentation);
+  elements.fullscreenCloseButton.addEventListener('click', closePresentation);
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && !elements.fullscreenView.hidden) {
+      elements.fullscreenView.hidden = true;
+      document.body.classList.remove('presentation-active');
+    }
   });
   elements.resetButton.addEventListener('click', () => {
     if (!window.confirm('Vil du nulstille spillet og fjerne alle trukne tal?')) return;
